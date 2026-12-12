@@ -8,8 +8,8 @@ Aplicación web preventiva que analiza mensajes sospechosos y capturas de supues
 
 ## Tracks y Alineación
 * **Aplicaciones de IA Multimodal:** Extracción y análisis combinado de texto e imágenes (capturas de pantalla).
-* **Agentes de IA y Automatización:** Consulta estructurada de recomendaciones y fuentes verificadas.
-* **IA para Impacto Social (ODS 16):** Prevención del fraude digital apoyada en Datos Abiertos del Perú (`datosabiertos.gob.pe`).
+* **Agentes de IA y Automatización:** Consulta estructurada de recomendaciones y fuentes verificadas mediante herramientas.
+* **IA para Impacto Social (ODS 16 — Metas 16.4 y 16.a):** Prevención ciudadana frente a redes de fraude y delitos digitales mediante alertas tempranas, respaldo preventivo y orientación verificada, apoyada en Datos Abiertos del Perú (`datosabiertos.gob.pe`).
 
 ---
 
