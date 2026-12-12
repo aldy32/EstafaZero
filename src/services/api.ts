@@ -20,39 +20,33 @@ const RISK_META: Record<
   BackendRiskLevel,
   {
     riskLevel: RiskLevel;
-    riskScore: number;
     verdictLabel: string;
     severity: FindingSeverity;
   }
 > = {
   LOW: {
     riskLevel: 'safe',
-    riskScore: 15,
     verdictLabel: 'Riesgo bajo',
     severity: 'low',
   },
   INCONCLUSIVE: {
-    riskLevel: 'suspicious',
-    riskScore: 45,
+    riskLevel: 'uncertain',
     verdictLabel: 'No concluyente · Verificar',
     severity: 'medium',
   },
   MEDIUM: {
     riskLevel: 'suspicious',
-    riskScore: 58,
-    verdictLabel: 'Sospechoso · Riesgo medio',
+    verdictLabel: 'Riesgo medio · Revisar señales',
     severity: 'medium',
   },
   HIGH: {
     riskLevel: 'high',
-    riskScore: 84,
-    verdictLabel: 'Riesgo alto · Probable estafa',
+    verdictLabel: 'Riesgo alto',
     severity: 'high',
   },
   CRITICAL: {
     riskLevel: 'high',
-    riskScore: 96,
-    verdictLabel: 'Riesgo crítico · Alerta de estafa',
+    verdictLabel: 'Riesgo crítico',
     severity: 'high',
   },
 };
@@ -117,7 +111,6 @@ function mapResponseToResult(
     title: data.fraud_type?.trim() || meta.fallbackTitle,
     timestampLabel: formatCurrentTimeLabel(now),
     createdAt: now.getTime(),
-    riskScore: mapped.riskScore,
     riskLevel: mapped.riskLevel,
     verdictLabel: mapped.verdictLabel,
     summary: data.summary || '',
@@ -174,8 +167,8 @@ export async function analyzeImageEvidence(
   const data = await handleApiResponse(response);
   return mapResponseToResult(data, {
     evidenceType: 'yape',
-    fallbackTitle: 'Análisis de captura Yape/Plin',
-    previewMeta: `Captura Yape/Plin · ${file.name}`,
+    fallbackTitle: 'Análisis de captura',
+    previewMeta: `Captura · ${file.name}`,
   });
 }
 
