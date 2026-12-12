@@ -24,22 +24,25 @@
   &nbsp;·&nbsp;
   <a href="https://github.com/aldy32/EstafaZero"><strong>💻 Repositorio</strong></a>
 </p>
+</div>
+
 
 <div align="center">
+  <img src="docs/images/qrcode.png" alt="QR de EstafaZero" width="300" height="300" />
+
+  <p>
+    <strong>PROBAR:</strong>
+    <a href="https://estafazero-web-273165384028.us-central1.run.app/">
+      Abrir EstafaZero
+    </a>
+  </p>
+
   
-  <img src="docs/images/qrcode.png" alt="Logo EstafaZero" width="300" height="300" />
-
-<div>
-
-  **PROBAR**: [https://estafazero-web-273165384028.us-central1.run.app/](https://estafazero-web-273165384028.us-central1.run.app/)
-
 <br />
 
 <img src="docs/images/hero-preview.jpeg" alt="Vista general de EstafaZero" width="880" />
 
 </div>
-
----
 
 ## 🌎 Sobre EstafaZero
 
