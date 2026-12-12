@@ -1,23 +1,25 @@
 import asyncio
 import logging
 import re
+import time
 from urllib.parse import urlparse
 
 from google.api_core.exceptions import GoogleAPICallError
-from google.cloud import webrisk_v1
+from google.cloud import firestore, webrisk_v1
 
+from app.core.config import settings
 from app.models.schemas import OfficialSource, UrlVerificationResult
 
 logger = logging.getLogger("estafazero.verification")
 
 URL_REGEX = re.compile(r"https?://[^\s<>\"'\)\]]+", flags=re.IGNORECASE)
 
-SHORTENER_DOMAINS = {
+SHORTENER_DOMAINS: set[str] = {
     "bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly",
     "is.gd", "cutt.ly", "rb.gy", "shorturl.at", "acortar.link",
 }
 
-SUSPICIOUS_TLDS = {
+SUSPICIOUS_TLDS: set[str] = {
     ".xyz", ".top", ".club", ".online", ".site", ".icu",
     ".vip", ".click", ".link", ".tk", ".ml", ".ga", ".cf",
 }
@@ -87,11 +89,59 @@ OFFICIAL_SOURCES_CATALOG: dict[str, OfficialSource] = {
 class VerificationService:
     def __init__(self) -> None:
         self._webrisk_client: webrisk_v1.WebRiskServiceClient | None = None
+        self._firestore_client: firestore.Client | None = None
+        self._catalog_cache_ts: float = 0.0
 
     def _get_webrisk_client(self) -> webrisk_v1.WebRiskServiceClient:
         if self._webrisk_client is None:
             self._webrisk_client = webrisk_v1.WebRiskServiceClient()
         return self._webrisk_client
+
+    def _get_firestore_client(self) -> firestore.Client | None:
+        if self._firestore_client is None:
+            try:
+                project_id = getattr(settings, "firebase_project_id", None) or "estafazero"
+                self._firestore_client = firestore.Client(project=project_id)
+            except Exception as exc:
+                logger.info("Firestore no inicializado localmente, usando catálogo base: %s", type(exc).__name__)
+                return None
+        return self._firestore_client
+
+    def _refresh_dynamic_catalog_sync(self) -> None:
+        if time.time() - self._catalog_cache_ts < 300:
+            return
+        db = self._get_firestore_client()
+        if db is None:
+            self._catalog_cache_ts = time.time()
+            return
+
+        try:
+            for doc in db.collection("catalog_entities").stream():
+                data = doc.to_dict() or {}
+                name = str(data.get("name") or doc.id).strip()
+                domains = tuple(str(d).lower().strip() for d in (data.get("official_domains") or []) if d)
+                if name and domains:
+                    PERU_ENTITY_KEYWORDS[name] = domains
+                if name and data.get("official_url"):
+                    OFFICIAL_SOURCES_CATALOG[name] = OfficialSource(
+                        entity=str(data.get("full_name") or name),
+                        url=str(data["official_url"]),
+                        note=str(data.get("note") or "Verifica siempre en el canal oficial."),
+                    )
+
+            ind_doc = db.collection("catalog_config").document("indicators").get()
+            if ind_doc.exists:
+                ind_data = ind_doc.to_dict() or {}
+                if ind_data.get("shorteners"):
+                    SHORTENER_DOMAINS.update(str(s).lower().strip() for s in ind_data["shorteners"])
+                if ind_data.get("suspicious_tlds"):
+                    SUSPICIOUS_TLDS.update(str(t).lower().strip() for t in ind_data["suspicious_tlds"])
+
+            self._catalog_cache_ts = time.time()
+            logger.info("Catálogo dinámico de Firestore sincronizado (%d entidades).", len(PERU_ENTITY_KEYWORDS))
+        except Exception as exc:
+            logger.warning("No se pudo sincronizar catálogo desde Firestore: %s", type(exc).__name__)
+            self._catalog_cache_ts = time.time()
 
     @staticmethod
     def normalize_url(raw_url: str) -> str:
@@ -163,6 +213,7 @@ class VerificationService:
         return []
 
     async def verify_url(self, raw_url: str) -> UrlVerificationResult:
+        await asyncio.to_thread(self._refresh_dynamic_catalog_sync)
         normalized = self.normalize_url(raw_url)
         domain, heuristic_flags, detected_brands = self._analyze_structure(normalized)
         webrisk_checked = False
