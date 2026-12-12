@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estafa Zero — Verifica antes de confiar</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#bec6e0",
+            "primary": "#004ac6",
+            "outline-variant": "#c3c6d7",
+            "outline": "#737686",
+            "on-primary-fixed": "#00174b",
+            "on-primary-container": "#eeefff",
+            "on-background": "#191c1e",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-container-highest": "#e0e3e5",
+            "secondary-container": "#dae2fd",
+            "surface-container": "#eceef0",
+            "on-tertiary-fixed-variant": "#005236",
+            "primary-container": "#2563eb",
+            "on-tertiary-container": "#bdffdb",
+            "error": "#ba1a1a",
+            "inverse-primary": "#b4c5ff",
+            "surface-bright": "#f7f9fb",
+            "surface-container-low": "#f2f4f6",
+            "surface-container-high": "#e6e8ea",
+            "on-secondary": "#ffffff",
+            "background": "#f7f9fb",
+            "surface": "#f7f9fb",
+            "on-surface": "#191c1e",
+            "on-secondary-container": "#5c647a",
+            "on-error": "#ffffff",
+            "inverse-surface": "#2d3133",
+            "secondary-fixed": "#dae2fd",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-surface-variant": "#434655",
+            "primary-fixed": "#dbe1ff",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#eff1f3",
+            "surface-tint": "#0053db",
+            "on-secondary-fixed-variant": "#3f465c",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#002113",
+            "secondary": "#565e74",
+            "tertiary": "#006242",
+            "tertiary-container": "#007d55",
+            "surface-variant": "#e0e3e5",
+            "on-secondary-fixed": "#131b2e",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#6ffbbe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="bg-surface shadow-sm sticky top-0 z-50 w-full">
+<div class="flex justify-between items-center w-full px-4 md:px-8 max-w-6xl mx-auto h-16">
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary transition-transform duration-200 group-active:scale-95">
+<span class="material-symbols-outlined material-symbols-filled text-[22px]" data-icon="shield">shield</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface font-extrabold tracking-tight">Estafa Zero</span>
+</a>
+<!-- Desktop Navigation -->
+<nav aria-label="Navegación principal" class="hidden md:flex items-center gap-2">
+<a class="flex items-center gap-2 px-4 py-2 rounded-xl bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="fact_check">fact_check</span>
+<span>Analizar</span>
+</a>
+<a class="flex items-center gap-2 px-4 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="history">history</span>
+<span>Historial</span>
+</a>
+<a class="flex items-center gap-2 px-4 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span>Guía</span>
+</a>
+</nav>
+<!-- Trailing Action / Trust Badge -->
+<div class="flex items-center gap-2">
+<button aria-label="Verificación segura" class="w-9 h-9 rounded-full flex items-center justify-center text-tertiary bg-tertiary-fixed/40 hover:bg-tertiary-fixed/60 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="verified_user">verified_user</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-2xl mx-auto px-4 md:px-6 pt-6 pb-28 md:pb-12 flex flex-col">
+<!-- Hero / Header Section -->
+<section class="mb-6 text-center md:text-left">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm mb-3">
+<span class="material-symbols-outlined text-[14px]" data-icon="security">security</span>
+<span>Protección digital en Perú</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-2">
+        Verifica antes de confiar
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+        Sube una prueba sospechosa y la analizamos al instante
+      </p>
+</section>
+<!-- Evidence Type Selector (3 Large Card/Segment Tabs) -->
+<section aria-label="Tipo de evidencia" class="mb-5">
+<div class="grid grid-cols-3 gap-2.5 sm:gap-3" role="tablist">
+<!-- Tab 1: Captura Yape/Plin (Active) -->
+<button aria-selected="true" class="tab-btn flex flex-col items-center justify-center text-center p-3.5 sm:p-4 rounded-xl bg-surface-container-lowest border-2 border-primary-container shadow-sm transition-all duration-200 active:scale-95" data-tab="yape" role="tab" type="button">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center mb-2 transition-colors">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long">receipt_long</span>
+</div>
+<span class="font-label-md text-label-md text-primary leading-tight">Captura Yape/Plin</span>
+</button>
+<!-- Tab 2: Mensaje/Link -->
+<button aria-selected="false" class="tab-btn flex flex-col items-center justify-center text-center p-3.5 sm:p-4 rounded-xl bg-surface-container-low border-2 border-transparent hover:bg-surface-container text-on-surface-variant transition-all duration-200 active:scale-95" data-tab="mensaje" role="tab" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center mb-2 transition-colors">
+<span class="material-symbols-outlined text-[22px]" data-icon="link">link</span>
+</div>
+<span class="font-label-md text-label-md leading-tight">Mensaje/Link</span>
+</button>
+<!-- Tab 3: Audio de WhatsApp -->
+<button aria-selected="false" class="tab-btn flex flex-col items-center justify-center text-center p-3.5 sm:p-4 rounded-xl bg-surface-container-low border-2 border-transparent hover:bg-surface-container text-on-surface-variant transition-all duration-200 active:scale-95" data-tab="audio" role="tab" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center mb-2 transition-colors">
+<span class="material-symbols-outlined text-[22px]" data-icon="graphic_eq">graphic_eq</span>
+</div>
+<span class="font-label-md text-label-md leading-tight">Audio de WhatsApp</span>
+</button>
+</div>
+</section>
+<!-- Upload / Input Card -->
+<section class="bg-surface-container-lowest rounded-xl p-4 sm:p-6 shadow-sm border border-outline-variant/40 mb-6">
+<!-- Panel 1: Captura Yape/Plin -->
+<div class="tab-panel" id="panel-yape">
+<label class="flex flex-col items-center justify-center w-full min-h-[210px] rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-low/60 hover:bg-primary-fixed/20 hover:border-primary-container transition-all duration-200 cursor-pointer p-6 text-center group" for="file-upload-yape">
+<div class="w-14 h-14 rounded-full bg-primary-fixed text-primary flex items-center justify-center mb-3.5 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[28px]" data-icon="add_photo_alternate">add_photo_alternate</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mb-1">
+            Toca para subir captura de Yape o Plin
+          </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            PNG, JPG o JPEG (máx. 10 MB)
+          </p>
+<input accept="image/png, image/jpeg, image/jpg" class="hidden" id="file-upload-yape" type="file"/>
+</label>
+<div class="hidden mt-3 items-center justify-between bg-surface-container-low px-4 py-3 rounded-xl" id="file-preview-yape">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-primary text-[22px]" data-icon="image">image</span>
+<span class="font-body-md text-body-md text-on-surface truncate" id="file-name-yape">captura.png</span>
+</div>
+<button aria-label="Eliminar archivo" class="text-on-surface-variant hover:text-error p-1 rounded-lg transition-colors" id="clear-yape" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Panel 2: Mensaje/Link -->
+<div class="tab-panel hidden" id="panel-mensaje">
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="input-mensaje">
+          Pega el mensaje de texto, SMS o enlace sospechoso
+        </label>
+<div class="relative">
+<textarea class="w-full rounded-xl border border-outline-variant bg-surface-container-low/50 p-4 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:bg-surface-container-lowest transition-all resize-none" id="input-mensaje" placeholder="Ej: 'Ganaste un bono Yape de S/ 500, ingresa aquí para reclamarlo: http://bit.ly/...'" rows="5"></textarea>
+<button class="absolute bottom-3 right-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm hover:bg-primary-fixed hover:text-primary transition-colors" id="paste-btn" type="button">
+<span class="material-symbols-outlined text-[15px]" data-icon="content_paste">content_paste</span>
+<span>Pegar</span>
+</button>
+</div>
+</div>
+<!-- Panel 3: Audio de WhatsApp -->
+<div class="tab-panel hidden" id="panel-audio">
+<label class="flex flex-col items-center justify-center w-full min-h-[210px] rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-low/60 hover:bg-primary-fixed/20 hover:border-primary-container transition-all duration-200 cursor-pointer p-6 text-center group" for="file-upload-audio">
+<div class="w-14 h-14 rounded-full bg-primary-fixed text-primary flex items-center justify-center mb-3.5 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[28px]" data-icon="audio_file">audio_file</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mb-1">
+            Toca para subir audio o nota de voz
+          </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            OGG, MP3, M4A o WAV (máx. 15 MB)
+          </p>
+<input accept="audio/*" class="hidden" id="file-upload-audio" type="file"/>
+</label>
+</div>
+</section>
+<!-- Primary CTA & Privacy Note -->
+<section class="flex flex-col items-center">
+<button class="w-full h-14 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg shadow-lg shadow-primary-container/25 flex items-center justify-center gap-2 transition-all duration-200 active:scale-95" id="analyze-btn" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="fact_check">fact_check</span>
+<span>Analizar riesgo</span>
+</button>
+<div class="mt-3.5 flex items-center justify-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]" data-icon="lock">lock</span>
+<p class="font-body-sm text-body-sm">Tus archivos se analizan de forma privada</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav aria-label="Navegación inferior" class="md:hidden bg-surface-container-lowest shadow-md docked full-width bottom-0 rounded-t-xl fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined material-symbols-filled text-[22px] mb-0.5" data-icon="fact_check">fact_check</span>
+<span class="font-label-sm text-label-sm">Analizar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-xl px-4 py-1.5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px] mb-0.5" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm">Historial</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-xl px-4 py-1.5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px] mb-0.5" data-icon="help">help</span>
+<span class="font-label-sm text-label-sm">Guía</span>
+</a>
+</nav>
+<script>
+    // Tab switching logic
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+
+        tabButtons.forEach((b) => {
+          const isSelected = b === btn;
+          b.setAttribute('aria-selected', isSelected);
+          const iconWrap = b.querySelector('div');
+          const label = b.querySelector('span:last-child');
+
+          if (isSelected) {
+            b.classList.remove('bg-surface-container-low', 'border-transparent', 'text-on-surface-variant');
+            b.classList.add('bg-surface-container-lowest', 'border-primary-container', 'shadow-sm');
+            iconWrap.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+            iconWrap.classList.add('bg-primary-fixed', 'text-primary');
+            label.classList.add('text-primary');
+          } else {
+            b.classList.add('bg-surface-container-low', 'border-transparent', 'text-on-surface-variant');
+            b.classList.remove('bg-surface-container-lowest', 'border-primary-container', 'shadow-sm');
+            iconWrap.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+            iconWrap.classList.remove('bg-primary-fixed', 'text-primary');
+            label.classList.remove('text-primary');
+          }
+        });
+
+        tabPanels.forEach((panel) => {
+          if (panel.id === `panel-${target}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // File upload preview for Yape/Plin
+    const fileInputYape = document.getElementById('file-upload-yape');
+    const filePreviewYape = document.getElementById('file-preview-yape');
+    const fileNameYape = document.getElementById('file-name-yape');
+    const clearYape = document.getElementById('clear-yape');
+
+    fileInputYape.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        fileNameYape.textContent = e.target.files[0].name;
+        filePreviewYape.classList.remove('hidden');
+        filePreviewYape.classList.add('flex');
+      }
+    });
+
+    clearYape.addEventListener('click', () => {
+      fileInputYape.value = '';
+      filePreviewYape.classList.add('hidden');
+      filePreviewYape.classList.remove('flex');
+    });
+
+    // Paste button helper
+    const pasteBtn = document.getElementById('paste-btn');
+    const inputMensaje = document.getElementById('input-mensaje');
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        inputMensaje.value = text;
+        inputMensaje.focus();
+      } catch (err) {
+        inputMensaje.focus();
+      }
+    });
+  </script>
+</body></html>

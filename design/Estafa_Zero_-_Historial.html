@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estafa Zero - Historial de análisis</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#b4c5ff",
+            "on-error-container": "#93000a",
+            "on-surface": "#191c1e",
+            "tertiary": "#006242",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-error": "#ffffff",
+            "surface-container": "#eceef0",
+            "on-background": "#191c1e",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#f7f9fb",
+            "surface-dim": "#d8dadc",
+            "outline": "#737686",
+            "tertiary-fixed": "#6ffbbe",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#00174b",
+            "on-secondary-fixed": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#005236",
+            "on-secondary-container": "#5c647a",
+            "primary-container": "#2563eb",
+            "surface-container-highest": "#e0e3e5",
+            "on-surface-variant": "#434655",
+            "surface-container-high": "#e6e8ea",
+            "outline-variant": "#c3c6d7",
+            "secondary-container": "#dae2fd",
+            "primary-fixed": "#dbe1ff",
+            "surface-variant": "#e0e3e5",
+            "secondary-fixed-dim": "#bec6e0",
+            "inverse-on-surface": "#eff1f3",
+            "on-primary-container": "#eeefff",
+            "secondary": "#565e74",
+            "background": "#f7f9fb",
+            "on-tertiary-container": "#bdffdb",
+            "error-container": "#ffdad6",
+            "surface-tint": "#0053db",
+            "surface-bright": "#f7f9fb",
+            "on-tertiary-fixed": "#002113",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-container-low": "#f2f4f6",
+            "tertiary-container": "#007d55",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#2d3133",
+            "error": "#ba1a1a",
+            "primary": "#004ac6",
+            "on-secondary-fixed-variant": "#3f465c",
+            "secondary-fixed": "#dae2fd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 w-full bg-surface dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-4 md:px-8 max-w-6xl mx-auto h-16">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="shield" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface tracking-tight font-extrabold">Estafa Zero</span>
+</div>
+<button aria-label="Estado de protección" class="p-2 rounded-full text-primary dark:text-inverse-primary hover:bg-surface-container dark:hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-2xl mx-auto px-4 pt-6 flex flex-col gap-5">
+<!-- Page Header -->
+<section class="flex flex-col gap-1">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Historial de análisis</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Revisa tus verificaciones recientes</p>
+</section>
+<!-- Compact Search Bar -->
+<section class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none" data-icon="search">search</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/70 font-body-md text-body-md border border-outline-variant/60 focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none shadow-sm transition-all" id="searchInput" placeholder="Buscar en tu historial..." type="text"/>
+</section>
+<!-- Horizontal Filter Chips -->
+<section aria-label="Filtros de riesgo" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm active:scale-95 transition-all duration-200" data-filter="all" type="button">
+        Todos
+      </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/50 hover:bg-surface-container active:scale-95 transition-all duration-200" data-filter="high" type="button">
+        Alto riesgo
+      </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/50 hover:bg-surface-container active:scale-95 transition-all duration-200" data-filter="suspicious" type="button">
+        Sospechoso
+      </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/50 hover:bg-surface-container active:scale-95 transition-all duration-200" data-filter="safe" type="button">
+        Seguro
+      </button>
+</section>
+<!-- Vertical List of Recent Analysis Cards -->
+<section class="flex flex-col gap-3" id="historyList">
+<!-- Card 1: Captura Yape/Plin (Alto riesgo) -->
+<article class="history-card group bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40 shadow-sm hover:shadow-md hover:bg-surface-bright active:scale-[0.99] transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer" data-risk="high" data-title="comprobante yape s/ 450.00 captura yape/plin">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-error-container/50 text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<h2 class="font-label-lg text-label-lg text-on-surface truncate">Comprobante Yape S/ 450.00</h2>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Hoy, 14:32</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">
+                87% Alto riesgo
+              </span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-on-surface shrink-0 transition-colors" data-icon="chevron_right">chevron_right</span>
+</article>
+<!-- Card 2: Mensaje/Link (Alto riesgo) -->
+<article class="history-card group bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40 shadow-sm hover:shadow-md hover:bg-surface-bright active:scale-[0.99] transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer" data-risk="high" data-title="sms: enlace verificación bcp mensaje/link">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-error-container/50 text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="link">link</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<h2 class="font-label-lg text-label-lg text-on-surface truncate">SMS: Enlace verificación BCP</h2>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ayer, 19:15</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">
+                92% Alto riesgo
+              </span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-on-surface shrink-0 transition-colors" data-icon="chevron_right">chevron_right</span>
+</article>
+<!-- Card 3: Audio de WhatsApp (Sospechoso) -->
+<article class="history-card group bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40 shadow-sm hover:shadow-md hover:bg-surface-bright active:scale-[0.99] transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer" data-risk="suspicious" data-title="nota de voz: supuesto familiar audio de whatsapp">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-secondary-container text-on-secondary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<h2 class="font-label-lg text-label-lg text-on-surface truncate">Nota de voz: Supuesto familiar</h2>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">14 Oct, 16:40</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-fixed-variant">
+                58% Sospechoso
+              </span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-on-surface shrink-0 transition-colors" data-icon="chevron_right">chevron_right</span>
+</article>
+<!-- Card 4: Captura Yape/Plin (Seguro) -->
+<article class="history-card group bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40 shadow-sm hover:shadow-md hover:bg-surface-bright active:scale-[0.99] transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer" data-risk="safe" data-title="comprobante plin s/ 85.00 captura yape/plin">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed/60 text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<h2 class="font-label-lg text-label-lg text-on-surface truncate">Comprobante Plin S/ 85.00</h2>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">12 Oct, 10:05</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                8% Seguro
+              </span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-on-surface shrink-0 transition-colors" data-icon="chevron_right">chevron_right</span>
+</article>
+</section>
+<!-- Empty State (hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-12 text-center gap-2" id="emptyState">
+<span class="material-symbols-outlined text-on-surface-variant/50 text-[40px]" data-icon="manage_search">manage_search</span>
+<p class="font-label-lg text-label-lg text-on-surface">Sin resultados</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">No encontramos análisis que coincidan con tu búsqueda.</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Navegación principal" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-lowest dark:bg-inverse-surface shadow-md dark:shadow-none rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-label-sm text-label-sm mt-0.5">Analizar</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-secondary-container dark:bg-primary-container text-on-secondary-container dark:text-on-primary-container rounded-xl px-4 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history" data-weight="fill" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-sm text-label-sm mt-0.5">Historial</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-sm text-label-sm mt-0.5">Guía</span>
+</a>
+</nav>
+<script>
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const historyCards = document.querySelectorAll('.history-card');
+    const searchInput = document.getElementById('searchInput');
+    const emptyState = document.getElementById('emptyState');
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function applyFilters() {
+      let visibleCount = 0;
+      historyCards.forEach(card => {
+        const risk = card.getAttribute('data-risk');
+        const title = card.getAttribute('data-title') || '';
+        const matchesFilter = currentFilter === 'all' || risk === currentFilter;
+        const matchesSearch = title.includes(currentSearch.toLowerCase().trim());
+
+        if (matchesFilter && matchesSearch) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('flex');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+      } else {
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+      }
+    }
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentFilter = chip.getAttribute('data-filter');
+
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/50');
+        });
+
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/50');
+        chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      applyFilters();
+    });
+  </script>
+</body></html>

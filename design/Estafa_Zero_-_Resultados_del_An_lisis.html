@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estafa Zero — Resultado del análisis</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#bec6e0",
+            "primary": "#004ac6",
+            "outline-variant": "#c3c6d7",
+            "outline": "#737686",
+            "on-primary-fixed": "#00174b",
+            "on-primary-container": "#eeefff",
+            "on-background": "#191c1e",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-container-highest": "#e0e3e5",
+            "secondary-container": "#dae2fd",
+            "surface-container": "#eceef0",
+            "on-tertiary-fixed-variant": "#005236",
+            "primary-container": "#2563eb",
+            "on-tertiary-container": "#bdffdb",
+            "error": "#ba1a1a",
+            "inverse-primary": "#b4c5ff",
+            "surface-bright": "#f7f9fb",
+            "surface-container-low": "#f2f4f6",
+            "surface-container-high": "#e6e8ea",
+            "on-secondary": "#ffffff",
+            "background": "#f7f9fb",
+            "surface": "#f7f9fb",
+            "on-surface": "#191c1e",
+            "on-secondary-container": "#5c647a",
+            "on-error": "#ffffff",
+            "inverse-surface": "#2d3133",
+            "secondary-fixed": "#dae2fd",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-surface-variant": "#434655",
+            "primary-fixed": "#dbe1ff",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#eff1f3",
+            "surface-tint": "#0053db",
+            "on-secondary-fixed-variant": "#3f465c",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#002113",
+            "secondary": "#565e74",
+            "tertiary": "#006242",
+            "tertiary-container": "#007d55",
+            "surface-variant": "#e0e3e5",
+            "on-secondary-fixed": "#131b2e",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#6ffbbe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .gauge-arc {
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col pb-24 md:pb-12">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 w-full bg-surface shadow-sm">
+<div class="flex justify-between items-center w-full px-4 md:px-8 max-w-6xl mx-auto h-16">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface tracking-tight font-bold">Estafa Zero</span>
+</div>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-primary font-bold font-label-lg text-label-lg px-3 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container transition-all duration-200" href="#">Analizar</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg px-3 py-1.5 rounded-lg hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">Historial</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg px-3 py-1.5 rounded-lg hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">Guía</a>
+</nav>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Verificación segura" class="w-9 h-9 rounded-full flex items-center justify-center text-primary hover:bg-surface-container transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">verified_user</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 pt-space-lg">
+<!-- Context Header -->
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">RESULTADO DEL ANÁLISIS</p>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-0.5">Comprobante sospechoso</h1>
+</div>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-base">refresh</span>
+<span>Nuevo</span>
+</a>
+</div>
+<!-- Bento / Asymmetric Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Main Risk Verdict Card (5 cols on desktop) -->
+<section class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border border-outline-variant/40 flex flex-col items-center text-center">
+<!-- Semicircular Risk Gauge (0-100%, marking 87%) -->
+<div class="relative w-64 h-36 flex items-end justify-center mb-space-md">
+<svg aria-label="Medidor de riesgo: 87%" class="w-full h-full overflow-visible" viewbox="0 0 220 120">
+<!-- Background Track -->
+<path class="stroke-surface-container-high" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke-linecap="round" stroke-width="18"></path>
+<!-- Active Risk Arc (87% of ~282.74px semicircle = 245.98px, offset = 36.76px) -->
+<path class="stroke-error gauge-arc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" id="risk-arc" stroke-dasharray="282.74" stroke-dashoffset="36.76" stroke-linecap="round" stroke-width="18"></path>
+</svg>
+<div class="absolute bottom-1 flex flex-col items-center">
+<span class="font-headline-lg text-headline-lg text-on-surface leading-none">87%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Nivel de riesgo</span>
+</div>
+</div>
+<!-- Prominent Verdict Badge -->
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-error-container text-on-error-container mb-space-md">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">gpp_bad</span>
+<span class="font-label-lg text-label-lg">Alto riesgo</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-space-lg">
+          Este mensaje o comprobante presenta múltiples indicios de falsificación. <strong class="text-on-surface font-semibold">No entregues productos ni devuelvas dinero.</strong>
+</p>
+<!-- Scale Reference: Seguro / Sospechoso / Alto riesgo -->
+<div class="w-full pt-space-md border-t border-outline-variant/30">
+<div class="flex items-center justify-between gap-2 text-center">
+<div class="flex-1 flex flex-col items-center gap-1 opacity-60">
+<span class="w-full h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-tertiary">Seguro</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 opacity-60">
+<span class="w-full h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary">Sospechoso</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<span class="w-full h-2 rounded-full bg-error"></span>
+<span class="font-label-sm text-label-sm text-error">Alto riesgo</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Red Flags & Protection Checklist (7 cols on desktop) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Señales de alerta detectadas -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border border-outline-variant/40">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">warning</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Señales de alerta detectadas</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">3 hallazgos</span>
+</div>
+<ul class="divide-y divide-outline-variant/30">
+<li class="py-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5 shrink-0" style="font-variation-settings: 'FILL' 1;">error</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Tipografía alterada en el monto de Yape</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">El grosor y espaciado de los dígitos no corresponde a la app oficial.</p>
+</div>
+</li>
+<li class="py-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5 shrink-0" style="font-variation-settings: 'FILL' 1;">error</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Número de operación no coincide con el formato oficial</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">La secuencia numérica presenta una longitud inválida para transferencias recientes.</p>
+</div>
+</li>
+<li class="pt-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5 shrink-0" style="font-variation-settings: 'FILL' 1;">error</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Patrón de urgencia típico de estafa</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">El remitente presiona para confirmar la entrega inmediata sin esperar verificación.</p>
+</div>
+</li>
+</ul>
+</section>
+<!-- Pasos para protegerte (Interactive Checklist) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border border-outline-variant/40">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">checklist</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Pasos para protegerte</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="checklist-progress">0 de 3</span>
+</div>
+<div class="space-y-2.5" id="protection-checklist">
+<label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="checklist-item mt-0.5 w-5 h-5 rounded border-outline text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface select-none">No realices ninguna transferencia ni devolución</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="checklist-item mt-0.5 w-5 h-5 rounded border-outline text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface select-none">Verifica tu saldo directamente en tu app bancaria</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="checklist-item mt-0.5 w-5 h-5 rounded border-outline text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface select-none">Bloquea y reporta el contacto en WhatsApp</span>
+</label>
+</div>
+</section>
+<!-- Primary Action Button -->
+<div class="pt-1">
+<button class="w-full h-12 md:h-14 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary active:scale-95 transition-all duration-200 flex items-center justify-center gap-2.5" id="copy-alert-btn" type="button">
+<span class="material-symbols-outlined text-xl">content_copy</span>
+<span id="copy-btn-text">Copiar alerta para WhatsApp</span>
+</button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-2.5">
+            Comparte este aviso con tu equipo o familiares para evitar caer en la estafa.
+          </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300" id="copy-toast">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md">Alerta copiada al portapapeles</span>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-lowest rounded-t-xl shadow-md">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span class="font-label-sm text-label-sm mt-0.5">Analizar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">history</span>
+<span class="font-label-sm text-label-sm mt-0.5">Historial</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">help</span>
+<span class="font-label-sm text-label-sm mt-0.5">Guía</span>
+</a>
+</nav>
+<script>
+    // Interactive checklist progress & styling
+    const checkboxes = document.querySelectorAll('.checklist-item');
+    const progressEl = document.getElementById('checklist-progress');
+
+    function updateChecklist() {
+      const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+      progressEl.textContent = `${checkedCount} de ${checkboxes.length}`;
+      checkboxes.forEach(cb => {
+        const textSpan = cb.nextElementSibling;
+        if (cb.checked) {
+          textSpan.classList.add('line-through', 'text-on-surface-variant');
+        } else {
+          textSpan.classList.remove('line-through', 'text-on-surface-variant');
+        }
+      });
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateChecklist));
+
+    // Copy alert for WhatsApp
+    const copyBtn = document.getElementById('copy-alert-btn');
+    const copyBtnText = document.getElementById('copy-btn-text');
+    const toast = document.getElementById('copy-toast');
+
+    copyBtn.addEventListener('click', () => {
+      const alertText = "⚠️ *ALERTA DE ESTAFA (Estafa Zero)*\n\nSe detectó un comprobante con *Alto riesgo (87%)*:\n• Tipografía alterada en el monto de Yape\n• Número de operación inválido\n• Patrón de urgencia típico de estafa\n\nNo realices entregas ni devoluciones sin verificar tu saldo directamente en tu app bancaria.";
+      
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(alertText).catch(() => {});
+      }
+
+      toast.classList.remove('opacity-0');
+      copyBtnText.textContent = "¡Alerta copiada!";
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+        copyBtnText.textContent = "Copiar alerta para WhatsApp";
+      }, 2500);
+    });
+  </script>
+</body></html>
