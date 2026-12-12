@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
     use_vertex_ai: bool = True
     gcp_project_id: str = "estafazero-devfest-2026"
+    firebase_project_id: str = ""
     gcp_location: str = "global"
     gcp_gemini_location: str = "us-central1"
     gemma_model_id: str = "gemma-4-26b-a4b-it-maas"

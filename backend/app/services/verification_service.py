@@ -100,7 +100,7 @@ class VerificationService:
     def _get_firestore_client(self) -> firestore.Client | None:
         if self._firestore_client is None:
             try:
-                project_id = getattr(settings, "firebase_project_id", None) or "estafazero"
+                project_id = settings.firebase_project_id or settings.gcp_project_id
                 self._firestore_client = firestore.Client(project=project_id)
             except Exception as exc:
                 logger.info("Firestore no inicializado localmente, usando catálogo base: %s", type(exc).__name__)
