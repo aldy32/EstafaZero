@@ -7,9 +7,13 @@ class Settings(BaseSettings):
     use_vertex_ai: bool = True
     gcp_project_id: str = "estafazero-devfest-2026"
     gcp_location: str = "global"
+    gcp_gemini_location: str = "us-central1"
     gemma_model_id: str = "gemma-4-26b-a4b-it-maas"
+    gemma_fallback_model_id: str = "gemma-4-26b-a4b-it-maas"
+    gemini_multimodal_model_id: str = "gemma-4-26b-a4b-it-maas"
     gemini_api_key: str = ""
     gemma_timeout_seconds: float = 25.0
+    max_image_size_bytes: int = 5 * 1024 * 1024
     allowed_origins: str = "http://localhost:3000,http://localhost:5173"
 
     model_config = SettingsConfigDict(
