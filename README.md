@@ -27,7 +27,7 @@
 
 <br />
 
-<img src="docs/images/hero-preview.png" alt="Vista general de EstafaZero" width="880" />
+<img src="docs/images/hero-preview.jpeg" alt="Vista general de EstafaZero" width="880" />
 
 </div>
 
