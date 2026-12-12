@@ -240,14 +240,14 @@ class node_gemini_api,node_gemma_model,node_web_risk,node_firestore toneRose
 
 ```bash
 # 1. Clonar el repositorio
-git clone [https://github.com/aldy32/EstafaZero.git](https://github.com/aldy32/EstafaZero.git)
+git clone https://github.com/aldy32/EstafaZero.git
 cd EstafaZero
 
 # 2. Instalar dependencias
 npm install
 
 # 3. Configurar la URL del backend en producción
-echo "VITE_API_URL=[https://estafazero-api-273165384028.us-central1.run.app](https://estafazero-api-273165384028.us-central1.run.app)" > .env.local
+echo "VITE_API_URL=https://estafazero-api-273165384028.us-central1.run.app" > .env.local
 
 # 4. Iniciar servidor de desarrollo
 npm run dev
