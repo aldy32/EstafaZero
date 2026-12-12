@@ -25,6 +25,8 @@
   <a href="https://github.com/aldy32/EstafaZero"><strong>💻 Repositorio</strong></a>
 </p>
 
+
+<img src="docs/images/qrcode.png" alt="Logo EstafaZero" width="160" height="160" />
 **PROBAR**: [https://estafazero-web-273165384028.us-central1.run.app/](https://estafazero-web-273165384028.us-central1.run.app/)
 
 <br />
