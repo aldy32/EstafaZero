@@ -1,3 +1,4 @@
+import logo from '../assets/estafazero.png';
 import type {AppRoute} from '../types';
 
 interface NavigationChromeProps {
@@ -21,13 +22,11 @@ export function TopAppBar({
           onClick={() => onNavigate('analyze')}
           className="flex items-center gap-2.5 group text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container rounded-xl pr-1"
         >
-          <div className="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary transition-transform duration-200 group-active:scale-95">
-            <span className="material-symbols-outlined material-symbols-filled text-[22px]">
-              shield
-            </span>
-          </div>
-          <span className="font-display text-[22px] leading-[28px] tracking-[-0.015em] text-on-surface font-extrabold">
-            Estafa Zero
+          <img src={logo} alt="" width={40} height={40}
+            className="h-10 w-10 shrink-0 object-contain transition-transform duration-200 group-active:scale-95"
+          />
+          <span className="font-display text-[22px] leading-[28px] tracking-tight font-extrabold text-[#081d45]">
+            Estafa<span className="text-[#008565]">Zero</span>
           </span>
         </button>
 
