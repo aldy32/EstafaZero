@@ -32,8 +32,8 @@ export function GuideView({onQuickAnalyze}: GuideViewProps) {
 
   const getTargetTab = (id: string): EvidenceType => {
     if (id === 'fake-yape-plin') return 'yape';
-    if (id === 'phishing-bancos') return 'mensaje';
-    return 'audio';
+    if (id === 'phishing-bancos') return 'enlace';
+    return 'mensaje';
   };
 
   return (
@@ -143,7 +143,8 @@ export function GuideView({onQuickAnalyze}: GuideViewProps) {
         ) : (
           <div className="bg-surface-container-lowest rounded-xl p-6 text-center border border-outline-variant/40">
             <p className="text-[14px] leading-[20px] text-on-surface-variant">
-              No encontramos modalidades con ese término. Intenta con &quot;Yape&quot;, &quot;BCP&quot; o &quot;WhatsApp&quot;.
+              No encontramos modalidades con ese término. Intenta con
+              &quot;Yape&quot;, &quot;BCP&quot; o &quot;WhatsApp&quot;.
             </p>
           </div>
         )}
@@ -162,7 +163,8 @@ export function GuideView({onQuickAnalyze}: GuideViewProps) {
               ¿Qué hacer si ya fuiste víctima?
             </h2>
             <p className="text-[14px] leading-[20px] text-on-surface-variant">
-              Actúa rápido para proteger tus cuentas y reportar el incidente en Perú.
+              Actúa rápido para proteger tus cuentas y reportar el incidente en
+              Perú.
             </p>
           </div>
         </div>
@@ -176,7 +178,8 @@ export function GuideView({onQuickAnalyze}: GuideViewProps) {
               <span>1. Bloqueo inmediato</span>
             </div>
             <p className="text-[12px] leading-[16px] text-on-surface-variant">
-              Bloquea tus tarjetas y cuentas desde la app de tu banco o llama a su central de emergencias.
+              Bloquea tus tarjetas y cuentas desde la app de tu banco o llama a
+              su central de emergencias.
             </p>
           </div>
 
@@ -188,7 +191,8 @@ export function GuideView({onQuickAnalyze}: GuideViewProps) {
               <span>2. Línea 1818 / PNP</span>
             </div>
             <p className="text-[12px] leading-[16px] text-on-surface-variant">
-              Comunícate con la División de Estafas de la PNP o llama al 1818 para registrar tu denuncia.
+              Comunícate con la División de Estafas de la PNP o llama al 1818
+              para registrar tu denuncia.
             </p>
           </div>
 
@@ -200,7 +204,8 @@ export function GuideView({onQuickAnalyze}: GuideViewProps) {
               <span>3. Guarda evidencias</span>
             </div>
             <p className="text-[12px] leading-[16px] text-on-surface-variant">
-              Toma capturas de pantalla de los chats, números de teléfono, enlaces y comprobantes falsos.
+              Toma capturas de pantalla de los chats, números de teléfono,
+              enlaces y comprobantes falsos.
             </p>
           </div>
         </div>

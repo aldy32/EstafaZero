@@ -27,6 +27,8 @@ export function HistoryView({
         !q ||
         item.title.toLowerCase().includes(q) ||
         item.verdictLabel.toLowerCase().includes(q) ||
+        (item.fraudType || '').toLowerCase().includes(q) ||
+        (item.extractedText || '').toLowerCase().includes(q) ||
         (item.previewMeta || '').toLowerCase().includes(q) ||
         item.summary.toLowerCase().includes(q);
       return matchesFilter && matchesSearch;
@@ -42,8 +44,8 @@ export function HistoryView({
 
   const getEvidenceIcon = (type: AnalysisResult['evidenceType']) => {
     if (type === 'yape') return 'receipt_long';
-    if (type === 'mensaje') return 'link';
-    return 'mic';
+    if (type === 'mensaje') return 'sms';
+    return 'link';
   };
 
   const getIconContainerStyle = (riskLevel: RiskLevel) => {

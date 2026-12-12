@@ -7,9 +7,11 @@ export const INITIAL_HISTORY: AnalysisResult[] = [
     title: 'Comprobante Yape S/ 450.00',
     timestampLabel: 'Hoy, 14:32',
     createdAt: Date.now() - 2 * 60 * 60 * 1000,
-    riskScore: 87,
+    riskScore: 84,
     riskLevel: 'high',
-    verdictLabel: 'Alto riesgo',
+    backendRiskLevel: 'HIGH',
+    fraudType: 'Falso comprobante de transferencia Yape',
+    verdictLabel: 'Riesgo alto · Probable estafa',
     summary:
       'Este mensaje o comprobante presenta múltiples indicios de falsificación. No entregues productos ni devuelvas dinero.',
     findings: [
@@ -37,8 +39,19 @@ export const INITIAL_HISTORY: AnalysisResult[] = [
       'Verifica tu saldo directamente en tu app bancaria',
       'Bloquea y reporta el contacto en WhatsApp',
     ],
+    officialSources: [
+      {
+        entity: 'Yape Oficial (BCP)',
+        url: 'https://www.yape.com.pe',
+        note: 'Verifica tus movimientos únicamente dentro de la aplicación oficial de Yape o Banca Móvil BCP.',
+      },
+    ],
+    limitations: [
+      'El análisis visual detecta alteraciones gráficas, pero no consulta saldos bancarios en tiempo real.',
+    ],
+    paymentVerified: false,
     whatsappAlert:
-      '⚠️ *ALERTA DE ESTAFA (Estafa Zero)*\n\nSe detectó un comprobante con *Alto riesgo (87%)*:\n• Tipografía alterada en el monto de Yape\n• Número de operación inválido\n• Patrón de urgencia típico de estafa\n\nNo realices entregas ni devoluciones sin verificar tu saldo directamente en tu app bancaria.',
+      '⚠️ *ALERTA DE ESTAFA (EstafaZero)*\n\nSe detectó un comprobante con *Riesgo alto*:\n• Tipografía alterada en el monto de Yape\n• Número de operación inválido\n• Patrón de urgencia típico de estafa\n\nNo realices entregas ni devoluciones sin verificar tu saldo directamente en tu app bancaria.',
     previewMeta: 'Captura Yape/Plin',
   },
   {
@@ -47,9 +60,11 @@ export const INITIAL_HISTORY: AnalysisResult[] = [
     title: 'SMS: Enlace verificación BCP',
     timestampLabel: 'Ayer, 19:15',
     createdAt: Date.now() - 24 * 60 * 60 * 1000,
-    riskScore: 92,
+    riskScore: 96,
     riskLevel: 'high',
-    verdictLabel: 'Alto riesgo',
+    backendRiskLevel: 'CRITICAL',
+    fraudType: 'Smishing bancario (suplantación BCP)',
+    verdictLabel: 'Riesgo crítico · Alerta de estafa',
     summary:
       'El mensaje suplanta la identidad de una entidad bancaria peruana mediante un enlace acortado externo para robar credenciales.',
     findings: [
@@ -77,47 +92,75 @@ export const INITIAL_HISTORY: AnalysisResult[] = [
       'Elimina el SMS y bloquea el número remitente',
       'Si ya ingresaste datos, llama de inmediato a tu banco para bloquear tus tarjetas',
     ],
+    officialSources: [
+      {
+        entity: 'Banco de Crédito del Perú (BCP)',
+        url: 'https://www.viabcp.com',
+        note: 'Canal web oficial. El BCP nunca solicita claves ni desbloqueos mediante enlaces enviados por SMS.',
+      },
+      {
+        entity: 'SBS Perú - Alertas de Fraude',
+        url: 'https://www.sbs.gob.pe',
+        note: 'Superintendencia de Banca, Seguros y AFP del Perú.',
+      },
+    ],
+    limitations: [
+      'Evaluación preventiva basada en patrones lingüísticos y reputación del enlace.',
+    ],
+    paymentVerified: null,
     whatsappAlert:
-      '⚠️ *ALERTA DE PHISHING (Estafa Zero)*\n\nSe detectó un SMS falso suplantando al BCP (*Alto riesgo 92%*). Los bancos nunca envían enlaces por SMS para desbloquear cuentas. No hagas clic.',
+      '⚠️ *ALERTA DE PHISHING (EstafaZero)*\n\nSe detectó un SMS falso suplantando al BCP (*Riesgo crítico*). Los bancos nunca envían enlaces por SMS para desbloquear cuentas. No hagas clic.',
     extractedText:
       'BCP Alerta: Tu cuenta fue restringida por seguridad. Valida tu identidad en las próximas 2 horas aquí: http://bit.ly/bcp-valida-pe',
-    previewMeta: 'Mensaje/Link',
+    previewMeta: 'Mensaje · SMS',
   },
   {
-    id: 'seed-audio-familiar',
-    evidenceType: 'audio',
-    title: 'Nota de voz: Supuesto familiar',
+    id: 'seed-url-serpost',
+    evidenceType: 'enlace',
+    title: 'Enlace sospechoso de paquetería',
     timestampLabel: '14 Oct, 16:40',
     createdAt: Date.now() - 3 * 24 * 60 * 60 * 1000,
     riskScore: 58,
     riskLevel: 'suspicious',
-    verdictLabel: 'Sospechoso',
+    backendRiskLevel: 'MEDIUM',
+    fraudType: 'Phishing de envío postal / aduanas',
+    verdictLabel: 'Sospechoso · Riesgo medio',
     summary:
-      'La nota de voz presenta señales de ingeniería social desde un número desconocido pidiendo dinero con urgencia. Confirma por otra vía.',
+      'El enlace utiliza un dominio no oficial que imita notificaciones de entrega de paquetes para solicitar pagos mínimos o datos de tarjeta.',
     findings: [
       {
-        title: 'Pedido urgente de transferencia desde número nuevo',
+        title: 'Dominio distinto al portal oficial de Serpost',
         description:
-          'Alega haber cambiado de celular o estar en una emergencia sin permitir llamada directa.',
+          'La dirección web no termina en serpost.com.pe y usa una extensión genérica.',
         severity: 'medium',
       },
       {
-        title: 'Audio breve con ruido de fondo y cortes abruptos',
+        title: 'Pretexto habitual de paquete retenido',
         description:
-          'Formato habitual en notas reenviadas o manipuladas para evitar que reconozcas la voz real.',
+          'Suele pedir un pago pequeño por reprogramación para capturar los datos de tu tarjeta.',
         severity: 'medium',
       },
     ],
     protectionSteps: [
-      'Corta la conversación y llama al número habitual de tu familiar',
-      'No yapees ni transfieras dinero a cuentas de terceros desconocidos',
-      'Pide una videollamada o usa una palabra clave familiar',
+      'No ingreses datos de tarjeta ni direcciones personales en ese enlace',
+      'Consulta el estado de tu envío directamente en serpost.com.pe con tu código de seguimiento',
+      'Bloquea el remitente si recibiste el enlace sin haber pedido ningún paquete',
     ],
+    officialSources: [
+      {
+        entity: 'Serpost Perú',
+        url: 'https://www.serpost.com.pe',
+        note: 'Portal oficial para rastreo de envíos postales en el Perú.',
+      },
+    ],
+    limitations: [
+      'El contenido dinámico de la página destino puede variar según la ubicación o dispositivo.',
+    ],
+    paymentVerified: null,
     whatsappAlert:
-      '⚠️ *AVISO PREVENTIVO (Estafa Zero)*\n\nCuidado con audios de supuestos familiares desde números nuevos pidiendo dinero urgente (*58% Sospechoso*). Llama siempre a su número anterior antes de transferir.',
-    extractedText:
-      'Hola primo, cambié de número porque se me malogró el celular, porfa yapéame 300 soles al número de mi amigo que estoy en una emergencia y luego te devuelvo.',
-    previewMeta: 'Audio de WhatsApp',
+      '⚠️ *AVISO PREVENTIVO (EstafaZero)*\n\nCuidado con enlaces falsos de paquetes retenidos (*Sospechoso*). Verifica tus envíos únicamente en serpost.com.pe.',
+    extractedText: 'https://serpost-entrega-pe.info/reprogramar',
+    previewMeta: 'Enlace · https://serpost-entrega-pe.info/reprogramar',
   },
   {
     id: 'seed-plin-85',
@@ -125,9 +168,11 @@ export const INITIAL_HISTORY: AnalysisResult[] = [
     title: 'Comprobante Plin S/ 85.00',
     timestampLabel: '12 Oct, 10:05',
     createdAt: Date.now() - 5 * 24 * 60 * 60 * 1000,
-    riskScore: 8,
+    riskScore: 15,
     riskLevel: 'safe',
-    verdictLabel: 'Seguro',
+    backendRiskLevel: 'LOW',
+    fraudType: 'Sin indicios evidentes de alteración',
+    verdictLabel: 'Riesgo bajo',
     summary:
       'El comprobante Plin mantiene coherencia visual, tipografía oficial y estructura consistente. Recuerda confirmar siempre el abono en tu app.',
     findings: [
@@ -148,8 +193,19 @@ export const INITIAL_HISTORY: AnalysisResult[] = [
       'Confirma igualmente que los S/ 85.00 figuren en los movimientos de tu banco',
       'Conserva el código de operación para tu control de ventas',
     ],
+    officialSources: [
+      {
+        entity: 'Plin Perú',
+        url: 'https://plin.pe',
+        note: 'Verifica siempre la recepción del dinero directamente en tu billetera o app bancaria.',
+      },
+    ],
+    limitations: [
+      'Una captura consistente no garantiza el abono hasta que lo compruebes en tu cuenta.',
+    ],
+    paymentVerified: false,
     whatsappAlert:
-      '✅ *VERIFICACIÓN (Estafa Zero)*\n\nComprobante Plin S/ 85.00 sin señales visuales de alteración (*8% Seguro*). Confirma siempre el movimiento en tu app bancaria.',
+      '✅ *VERIFICACIÓN (EstafaZero)*\n\nComprobante Plin S/ 85.00 sin señales visuales de alteración (*Riesgo bajo*). Confirma siempre el movimiento en tu app bancaria.',
     previewMeta: 'Captura Yape/Plin',
   },
 ];
@@ -186,11 +242,11 @@ export const SCAM_GUIDE_ITEMS: ScamGuideItem[] = [
     title: 'SMS o enlaces falsos de bancos',
     badge: 'Phishing',
     badgeVariant: 'secondary',
-    icon: 'sms',
+    icon: 'link',
     iconBgClass: 'bg-secondary-container',
     iconTextClass: 'text-primary',
     description:
-      'Mensajes alarmantes suplantando a BCP, Interbank o BBVA sobre cuentas bloqueadas.',
+      'Mensajes alarmantes suplantando a BCP, Interbank, BBVA o Serpost con links falsos.',
     tips: [
       {
         prefix: 'Los bancos ',
@@ -200,27 +256,27 @@ export const SCAM_GUIDE_ITEMS: ScamGuideItem[] = [
       {
         prefix: 'Desconfía de ',
         highlight: 'dominios acortados',
-        suffix: ' o con errores de ortografía.',
+        suffix: ' o con extensiones raras.',
       },
       {
         prefix: 'Ingresa siempre desde la ',
         highlight: 'app oficial',
-        suffix: ' del banco.',
+        suffix: ' o escribe la web tú mismo.',
       },
     ],
     keywords:
-      'sms enlaces falsos bancos bcp interbank bbva scotiabank phishing link url bono',
+      'sms enlaces falsos bancos bcp interbank bbva scotiabank serpost phishing link url bono',
   },
   {
-    id: 'audio-whatsapp',
-    title: 'Suplantación por audio o WhatsApp',
+    id: 'suplantacion-whatsapp',
+    title: 'Suplantación de familiares por WhatsApp',
     badge: 'Ingeniería social',
     badgeVariant: 'neutral',
-    icon: 'graphic_eq',
+    icon: 'sms',
     iconBgClass: 'bg-tertiary-fixed',
     iconTextClass: 'text-on-tertiary-fixed-variant',
     description:
-      'Audios clonados o mensajes de supuestos familiares pidiendo dinero urgente.',
+      'Mensajes desde números desconocidos fingiendo ser un familiar en apuros que pide dinero urgente.',
     tips: [
       {
         prefix: 'Desconfía si escriben desde un ',
@@ -239,7 +295,7 @@ export const SCAM_GUIDE_ITEMS: ScamGuideItem[] = [
       },
     ],
     keywords:
-      'suplantacion audio whatsapp clonado familiar dinero urgente llamada voz nota',
+      'suplantacion whatsapp familiar dinero urgente llamada mensaje numero nuevo emergencia',
   },
 ];
 

@@ -72,6 +72,9 @@ export function ResultsView({
         ? 'warning'
         : 'verified_user';
 
+  const officialSources = result.officialSources || [];
+  const limitations = result.limitations || [];
+
   return (
     <main className="flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 pt-6 pb-28 md:pb-12">
       {/* Context Header */}
@@ -119,19 +122,7 @@ export function ResultsView({
           {/* Semicircular Risk Gauge */}
           <div className="relative w-64 h-36 flex items-end justify-center mb-4">
             <svg
-              aria-label={`Medidor de riesgo: ${result.riskScore}%`}
-              className="w-full h-full overflow-visible"
-              viewBox="0 0 220 120"
-            >
-              <path
-                className="stroke-surface-container-high"
-                d="M 20 110 A 90 90 0 0 1 200 110"
-                fill="none"
-                strokeLinecap="round"
-                strokeWidth="18"
-              />
-              <path
-                className={`${strokeClass} gauge-arc`}
+              aria-label={`Medidor de riesgo: ${result.riskScore}\%`} className="w-full h-full overflow-visible" viewBox="0 0 220 120" > <path className="stroke-surface-container-high" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" strokeLinecap="round" strokeWidth="18" /> <path className={`${strokeClass} gauge-arc`}
                 d="M 20 110 A 90 90 0 0 1 200 110"
                 fill="none"
                 strokeDasharray={ARC_CIRCUMFERENCE}
@@ -216,11 +207,29 @@ export function ResultsView({
             </div>
           </div>
 
+          {/* Payment Verification Notice (when backend returns payment_verified === false) */}
+          {result.paymentVerified === false && (
+            <div className="w-full mt-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-left flex items-start gap-2.5">
+              <span className="material-symbols-outlined text-amber-700 text-[20px] shrink-0 mt-0.5">
+                account_balance_wallet
+              </span>
+              <div>
+                <p className="font-display text-[12px] leading-[16px] font-bold text-amber-900">
+                  Abono no verificado automáticamente
+                </p>
+                <p className="text-[12px] leading-[16px] text-amber-800 mt-0.5">
+                  Una captura por sí sola no confirma el dinero. Revisa tu
+                  saldo directamente en tu app de Yape, Plin o banco.
+                </p>
+              </div>
+            </div>
+          )}
+
           {result.extractedText && (
             <div className="w-full mt-5 pt-4 border-t border-outline-variant/30 text-left">
               <p className="font-display text-[11px] tracking-[0.04em] font-bold text-on-surface-variant mb-1.5">
-                {result.evidenceType === 'audio'
-                  ? 'TRANSCRIPCIÓN DEL AUDIO'
+                {result.evidenceType === 'enlace'
+                  ? 'ENLACE ANALIZADO'
                   : 'TEXTO ANALIZADO'}
               </p>
               <p className="text-[13px] leading-[18px] text-on-surface bg-surface-container-low rounded-xl p-3 break-words">
@@ -228,9 +237,28 @@ export function ResultsView({
               </p>
             </div>
           )}
+
+          {/* Analysis Limitations / Transparency */}
+          {limitations.length > 0 && (
+            <div className="w-full mt-5 pt-4 border-t border-outline-variant/30 text-left">
+              <p className="font-display text-[11px] tracking-[0.04em] font-bold text-on-surface-variant mb-1.5">
+                ALCANCE DEL ANÁLISIS
+              </p>
+              <ul className="space-y-1 text-[12px] leading-[16px] text-on-surface-variant">
+                {limitations.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-1.5">
+                    <span className="material-symbols-outlined text-[15px] shrink-0 mt-0.5">
+                      info
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
-        {/* Right Column: Red Flags & Protection Checklist (7 cols on desktop) */}
+        {/* Right Column: Red Flags, Protection Checklist & Official Sources (7 cols on desktop) */}
         <div className="lg:col-span-7 flex flex-col gap-6">
           {/* Señales de alerta detectadas */}
           <section className="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/40">
@@ -267,49 +295,58 @@ export function ResultsView({
               </span>
             </div>
 
-            <ul className="divide-y divide-outline-variant/30">
-              {result.findings.map((finding, index) => {
-                const iconColor =
-                  finding.severity === 'high'
-                    ? 'text-error'
-                    : finding.severity === 'medium'
-                      ? 'text-amber-600'
-                      : 'text-tertiary';
-                const iconName =
-                  finding.severity === 'high'
-                    ? 'error'
-                    : finding.severity === 'medium'
-                      ? 'warning'
-                      : 'check_circle';
+            {result.findings.length > 0 ? (
+              <ul className="divide-y divide-outline-variant/30">
+                {result.findings.map((finding, index) => {
+                  const iconColor =
+                    finding.severity === 'high'
+                      ? 'text-error'
+                      : finding.severity === 'medium'
+                        ? 'text-amber-600'
+                        : 'text-tertiary';
+                  const iconName =
+                    finding.severity === 'high'
+                      ? 'error'
+                      : finding.severity === 'medium'
+                        ? 'warning'
+                        : 'check_circle';
 
-                return (
-                  <li
-                    key={`${finding.title}-${index}`}
-                    className={`flex items-start gap-3 ${
-                      index === 0
-                        ? 'pb-3.5'
-                        : index === result.findings.length - 1
-                          ? 'pt-3.5'
-                          : 'py-3.5'
-                    }`}
-                  >
-                    <span
-                      className={`material-symbols-outlined material-symbols-filled ${iconColor} mt-0.5 shrink-0`}
+                  return (
+                    <li
+                      key={`${finding.title}-${index}`}
+                      className={`flex items-start gap-3 ${
+                        index === 0
+                          ? 'pb-3.5'
+                          : index === result.findings.length - 1
+                            ? 'pt-3.5'
+                            : 'py-3.5'
+                      }`}
                     >
-                      {iconName}
-                    </span>
-                    <div>
-                      <p className="text-[14px] leading-[20px] text-on-surface font-medium">
-                        {finding.title}
-                      </p>
-                      <p className="text-[12px] leading-[16px] text-on-surface-variant mt-0.5">
-                        {finding.description}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+                      <span
+                        className={`material-symbols-outlined material-symbols-filled ${iconColor} mt-0.5 shrink-0`}
+                      >
+                        {iconName}
+                      </span>
+                      <div>
+                        <p className="text-[14px] leading-[20px] text-on-surface font-medium">
+                          {finding.title}
+                        </p>
+                        {finding.description && (
+                          <p className="text-[12px] leading-[16px] text-on-surface-variant mt-0.5">
+                            {finding.description}
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="text-[13px] leading-[18px] text-on-surface-variant">
+                No se registraron señales específicas adicionales para esta
+                evidencia.
+              </p>
+            )}
           </section>
 
           {/* Pasos para protegerte (Interactive Checklist) */}
@@ -359,6 +396,51 @@ export function ResultsView({
             </div>
           </section>
 
+          {/* Canales y fuentes oficiales */}
+          {officialSources.length > 0 && (
+            <section className="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/40">
+              <div className="flex items-center gap-2.5 mb-4">
+                <div className="w-8 h-8 rounded-lg bg-secondary-container text-primary flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[18px]">
+                    verified
+                  </span>
+                </div>
+                <h2 className="font-display text-[18px] leading-[24px] tracking-[-0.01em] font-semibold text-on-surface">
+                  Canales oficiales recomendados
+                </h2>
+              </div>
+
+              <div className="space-y-2.5">
+                {officialSources.map((source, idx) => (
+                  <a
+                    key={`${source.entity}-${idx}`}
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block p-3.5 rounded-xl bg-surface-container-low hover:bg-primary-fixed/40 border border-outline-variant/40 transition-colors group"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-[14px] leading-[20px] font-semibold text-primary group-hover:underline">
+                        {source.entity}
+                      </span>
+                      <span className="material-symbols-outlined text-[18px] text-primary shrink-0">
+                        open_in_new
+                      </span>
+                    </div>
+                    {source.note && (
+                      <p className="text-[12px] leading-[16px] text-on-surface-variant mt-1">
+                        {source.note}
+                      </p>
+                    )}
+                    <p className="text-[11px] leading-[14px] text-outline truncate mt-1.5">
+                      {source.url}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Primary Action Button */}
           <div className="pt-1">
             <button
@@ -374,7 +456,8 @@ export function ResultsView({
               </span>
             </button>
             <p className="text-center text-[12px] leading-[16px] text-on-surface-variant mt-2.5">
-              Comparte este aviso con tu equipo o familiares para evitar caer en la estafa.
+              Comparte este aviso con tu equipo o familiares para evitar caer en
+              la estafa.
             </p>
           </div>
         </div>

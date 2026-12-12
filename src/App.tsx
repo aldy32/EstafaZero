@@ -6,30 +6,20 @@ import {BottomNavBar, TopAppBar} from './components/NavigationChrome';
 import {ResultsView} from './components/ResultsView';
 import {TrustModal} from './components/TrustModal';
 import {INITIAL_HISTORY} from './data/initialData';
-import type {AnalysisResult, AppRoute, EvidenceType} from './types';
+import {
+  analyzeImageEvidence,
+  analyzeTextEvidence,
+  analyzeUrlEvidence,
+} from './services/api';
+import type {
+  AnalysisResult,
+  AnalyzePayload,
+  AppRoute,
+  EvidenceType,
+} from './types';
 
 const STORAGE_KEY = 'estafa_zero_history_v1';
-
-function fileToBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        resolve(reader.result);
-      } else {
-        reject(new Error('No se pudo leer el archivo seleccionado.'));
-      }
-    };
-    reader.onerror = () => reject(new Error('Error al leer el archivo.'));
-    reader.readAsDataURL(file);
-  });
-}
-
-function formatCurrentTimeLabel(date: Date): string {
-  const hours = String(date.getHours()).padStart(2, '0');
-  const minutes = String(date.getMinutes()).padStart(2, '0');
-  return `Hoy, ${hours}:${minutes}`;
-}
+const VALID_EVIDENCE_TYPES: EvidenceType[] = ['yape', 'mensaje', 'enlace'];
 
 export default function App() {
   const [route, setRoute] = useState<AppRoute>('analyze');
@@ -40,8 +30,13 @@ export default function App() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
+        if (Array.isArray(parsed)) {
+          const validItems = parsed.filter((item) =>
+            VALID_EVIDENCE_TYPES.includes(item?.evidenceType),
+          );
+          if (validItems.length > 0) {
+            return validItems;
+          }
         }
       }
     } catch {
@@ -70,73 +65,32 @@ export default function App() {
     window.scrollTo({top: 0, behavior: 'smooth'});
   };
 
-  const handleAnalyze = async (payload: {
-    evidenceType: EvidenceType;
-    text?: string;
-    file?: File;
-  }) => {
+  const handleAnalyze = async (payload: AnalyzePayload) => {
     setIsAnalyzing(true);
     setErrorMessage(null);
 
     try {
-      let fileData: string | undefined;
-      let mimeType: string | undefined;
-      let fileName: string | undefined;
+      let newResult: AnalysisResult;
 
-      if (payload.file) {
-        fileData = await fileToBase64(payload.file);
-        mimeType = payload.file.type || undefined;
-        fileName = payload.file.name;
-      }
-
-      const response = await fetch('/api/analyze', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-          evidenceType: payload.evidenceType,
-          text: payload.text,
-          fileData,
-          mimeType,
-          fileName,
-        }),
-      });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(
-          typeof data.error === 'string'
-            ? data.error
-            : 'No pudimos completar el análisis. Intenta nuevamente.',
+      if (payload.evidenceType === 'yape') {
+        if (!payload.file) {
+          throw new Error('Selecciona una captura de Yape o Plin.');
+        }
+        newResult = await analyzeImageEvidence(payload.file, payload.note);
+      } else if (payload.evidenceType === 'mensaje') {
+        if (!payload.text) {
+          throw new Error('Ingresa el mensaje que deseas analizar.');
+        }
+        newResult = await analyzeTextEvidence(
+          payload.text,
+          payload.channel || 'whatsapp',
         );
+      } else {
+        if (!payload.url) {
+          throw new Error('Ingresa el enlace que deseas verificar.');
+        }
+        newResult = await analyzeUrlEvidence(payload.url, payload.context);
       }
-
-      const now = new Date();
-      const newResult: AnalysisResult = {
-        id: `az-${now.getTime()}`,
-        evidenceType: payload.evidenceType,
-        title: String(data.title || 'Resultado del análisis'),
-        timestampLabel: formatCurrentTimeLabel(now),
-        createdAt: now.getTime(),
-        riskScore: Number(data.riskScore ?? 50),
-        riskLevel: data.riskLevel || 'suspicious',
-        verdictLabel: String(data.verdictLabel || 'Sospechoso'),
-        summary: String(data.summary || ''),
-        findings: Array.isArray(data.findings) ? data.findings : [],
-        protectionSteps: Array.isArray(data.protectionSteps)
-          ? data.protectionSteps
-          : [],
-        whatsappAlert: String(data.whatsappAlert || ''),
-        extractedText: data.extractedText
-          ? String(data.extractedText)
-          : payload.text,
-        previewMeta:
-          payload.evidenceType === 'yape'
-            ? 'Captura Yape/Plin'
-            : payload.evidenceType === 'mensaje'
-              ? 'Mensaje/Link'
-              : 'Audio de WhatsApp',
-      };
 
       setHistoryItems((prev) => [newResult, ...prev]);
       setActiveResult(newResult);
