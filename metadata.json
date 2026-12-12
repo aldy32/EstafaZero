@@ -1,0 +1,8 @@
+{
+  "name": "Estafa Zero",
+  "description": "Verifica antes de confiar: analiza capturas de Yape o Plin, mensajes sospechosos, enlaces y audios de WhatsApp para detectar estafas digitales en Perú.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
