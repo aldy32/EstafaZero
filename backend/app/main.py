@@ -25,4 +25,16 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
 )
 
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
+web_dir = Path(__file__).parent / "static"
+if (web_dir / "index.html").is_file():
+    app.mount("/assets", StaticFiles(directory=web_dir / "assets"), name="assets")
+
+    @app.get("/", include_in_schema=False)
+    async def estafazero_frontend():
+        return FileResponse(web_dir / "index.html", headers={"Cache-Control": "no-cache"})
+
 app.include_router(router)

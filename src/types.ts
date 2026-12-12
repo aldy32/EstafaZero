@@ -4,7 +4,7 @@ export type EvidenceType = 'yape' | 'mensaje' | 'enlace';
 
 export type MessageChannel = 'whatsapp' | 'sms' | 'email';
 
-export type RiskLevel = 'safe' | 'suspicious' | 'high';
+export type RiskLevel = 'safe' | 'suspicious' | 'high' | 'uncertain';
 
 export type BackendRiskLevel =
   | 'LOW'
@@ -54,7 +54,6 @@ export interface AnalysisResult {
   title: string;
   timestampLabel: string;
   createdAt: number;
-  riskScore: number;
   riskLevel: RiskLevel;
   verdictLabel: string;
   summary: string;

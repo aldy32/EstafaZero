@@ -7,8 +7,6 @@ interface ResultsViewProps {
   onOpenHistory: () => void;
 }
 
-const ARC_CIRCUMFERENCE = 282.74;
-
 export function ResultsView({
   result,
   onStartNew,
@@ -16,20 +14,11 @@ export function ResultsView({
 }: ResultsViewProps) {
   const [checkedMap, setCheckedMap] = useState<Record<number, boolean>>({});
   const [copied, setCopied] = useState(false);
-  const [animatedOffset, setAnimatedOffset] = useState(ARC_CIRCUMFERENCE);
-
-  const targetOffset =
-    ARC_CIRCUMFERENCE - (ARC_CIRCUMFERENCE * result.riskScore) / 100;
-
+  const uncertain = result.backendRiskLevel === 'INCONCLUSIVE' || result.riskLevel === 'uncertain';
   useEffect(() => {
     setCheckedMap({});
     setCopied(false);
-    setAnimatedOffset(ARC_CIRCUMFERENCE);
-    const frame = requestAnimationFrame(() => {
-      setAnimatedOffset(targetOffset);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [result.id, targetOffset]);
+  }, [result.id]);
 
   const checkedCount = result.protectionSteps.filter(
     (_, idx) => Boolean(checkedMap[idx]),
@@ -51,21 +40,14 @@ export function ResultsView({
     window.setTimeout(() => setCopied(false), 2500);
   };
 
-  const strokeClass =
-    result.riskLevel === 'high'
-      ? 'stroke-error'
-      : result.riskLevel === 'suspicious'
-        ? 'stroke-amber-600'
-        : 'stroke-tertiary';
-
-  const badgeStyle =
+  const badgeStyle = uncertain ? "bg-slate-100 text-slate-800" :
     result.riskLevel === 'high'
       ? 'bg-error-container text-on-error-container'
       : result.riskLevel === 'suspicious'
         ? 'bg-amber-100 text-amber-900'
         : 'bg-tertiary-fixed text-on-tertiary-fixed-variant';
 
-  const badgeIcon =
+  const badgeIcon = uncertain ? "help" :
     result.riskLevel === 'high'
       ? 'gpp_bad'
       : result.riskLevel === 'suspicious'
@@ -119,28 +101,6 @@ export function ResultsView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Main Risk Verdict Card (5 cols on desktop) */}
         <section className="lg:col-span-5 bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/40 flex flex-col items-center text-center">
-          {/* Semicircular Risk Gauge */}
-          <div className="relative w-64 h-36 flex items-end justify-center mb-4">
-            <svg
-              aria-label={`Medidor de riesgo: ${result.riskScore}\%`} className="w-full h-full overflow-visible" viewBox="0 0 220 120" > <path className="stroke-surface-container-high" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" strokeLinecap="round" strokeWidth="18" /> <path className={`${strokeClass} gauge-arc`}
-                d="M 20 110 A 90 90 0 0 1 200 110"
-                fill="none"
-                strokeDasharray={ARC_CIRCUMFERENCE}
-                strokeDashoffset={animatedOffset}
-                strokeLinecap="round"
-                strokeWidth="18"
-              />
-            </svg>
-            <div className="absolute bottom-1 flex flex-col items-center">
-              <span className="font-display text-[32px] leading-none font-bold text-on-surface tabular-nums">
-                {result.riskScore}%
-              </span>
-              <span className="text-[12px] leading-[16px] text-on-surface-variant mt-1">
-                Nivel de riesgo
-              </span>
-            </div>
-          </div>
-
           {/* Prominent Verdict Badge */}
           <div
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4 ${badgeStyle}`}
@@ -156,56 +116,6 @@ export function ResultsView({
           <p className="text-[14px] leading-[20px] text-on-surface-variant max-w-sm mb-6">
             {result.summary}
           </p>
-
-          {/* Scale Reference: Seguro / Sospechoso / Alto riesgo */}
-          <div className="w-full pt-4 border-t border-outline-variant/30">
-            <div className="flex items-center justify-between gap-2 text-center">
-              <div
-                className={`flex-1 flex flex-col items-center gap-1 ${
-                  result.riskLevel === 'safe' ? '' : 'opacity-50'
-                }`}
-              >
-                <span
-                  className={`w-full rounded-full bg-tertiary ${
-                    result.riskLevel === 'safe' ? 'h-2' : 'h-1.5'
-                  }`}
-                />
-                <span className="font-display text-[11px] leading-[14px] tracking-[0.04em] font-bold text-tertiary">
-                  Seguro
-                </span>
-              </div>
-
-              <div
-                className={`flex-1 flex flex-col items-center gap-1 ${
-                  result.riskLevel === 'suspicious' ? '' : 'opacity-50'
-                }`}
-              >
-                <span
-                  className={`w-full rounded-full bg-amber-600 ${
-                    result.riskLevel === 'suspicious' ? 'h-2' : 'h-1.5'
-                  }`}
-                />
-                <span className="font-display text-[11px] leading-[14px] tracking-[0.04em] font-bold text-amber-700">
-                  Sospechoso
-                </span>
-              </div>
-
-              <div
-                className={`flex-1 flex flex-col items-center gap-1 ${
-                  result.riskLevel === 'high' ? '' : 'opacity-50'
-                }`}
-              >
-                <span
-                  className={`w-full rounded-full bg-error ${
-                    result.riskLevel === 'high' ? 'h-2' : 'h-1.5'
-                  }`}
-                />
-                <span className="font-display text-[11px] leading-[14px] tracking-[0.04em] font-bold text-error">
-                  Alto riesgo
-                </span>
-              </div>
-            </div>
-          </div>
 
           {/* Payment Verification Notice (when backend returns payment_verified === false) */}
           {result.paymentVerified === false && (
@@ -266,24 +176,24 @@ export function ResultsView({
               <div className="flex items-center gap-2.5">
                 <div
                   className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                    result.riskLevel === 'safe'
+                    uncertain ? 'bg-slate-100 text-slate-800' : result.riskLevel === 'safe'
                       ? 'bg-tertiary-fixed text-on-tertiary-fixed-variant'
                       : 'bg-error-container text-on-error-container'
                   }`}
                 >
                   <span className="material-symbols-outlined text-[18px]">
-                    {result.riskLevel === 'safe' ? 'fact_check' : 'warning'}
+                    {uncertain ? 'help' : result.riskLevel === 'safe' ? 'fact_check' : 'warning'}
                   </span>
                 </div>
                 <h2 className="font-display text-[18px] leading-[24px] tracking-[-0.01em] font-semibold text-on-surface">
-                  {result.riskLevel === 'safe'
+                  {uncertain || result.riskLevel === 'safe'
                     ? 'Hallazgos del análisis'
                     : 'Señales de alerta detectadas'}
                 </h2>
               </div>
               <span
                 className={`px-2.5 py-1 rounded-full font-display text-[11px] leading-[14px] tracking-[0.04em] font-bold whitespace-nowrap tabular-nums ${
-                  result.riskLevel === 'safe'
+                  uncertain ? 'bg-slate-100 text-slate-800' : result.riskLevel === 'safe'
                     ? 'bg-tertiary-fixed text-on-tertiary-fixed-variant'
                     : result.riskLevel === 'suspicious'
                       ? 'bg-amber-100 text-amber-900'

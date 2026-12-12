@@ -146,7 +146,7 @@ class VerificationService:
     @staticmethod
     def normalize_url(raw_url: str) -> str:
         cleaned = raw_url.strip()
-        if not cleaned.startswith(("http://", "https://")):
+        if not cleaned.lower().startswith(("http://", "https://")):
             cleaned = f"http://{cleaned}"
         return cleaned
 
@@ -160,7 +160,7 @@ class VerificationService:
                 unique.append(cleaned)
         return unique[:5]
 
-    def _analyze_structure(self, normalized_url: str) -> tuple[str, list[str], list[str]]:
+    def _analyze_structure(self, normalized_url: str, *, scheme_visible: bool = True) -> tuple[str, list[str], list[str]]:
         parsed = urlparse(normalized_url)
         host = (parsed.hostname or "").lower()
         flags: list[str] = []
@@ -169,7 +169,7 @@ class VerificationService:
         if not host:
             flags.append("La URL no contiene un nombre de dominio válido.")
             return host, flags, detected_brands
-        if parsed.scheme == "http":
+        if scheme_visible and parsed.scheme == "http":
             flags.append("Usa conexión sin cifrar (HTTP) en lugar de HTTPS.")
         if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", host):
             flags.append("El enlace apunta directamente a una dirección IP.")
@@ -183,7 +183,10 @@ class VerificationService:
             if host.endswith(tld):
                 flags.append(f"Usa una extensión ({tld}) frecuente en campañas temporales de phishing.")
                 break
-        if host.count("-") >= 2 or host.count(".") >= 3:
+        # www.entidad.com.pe tiene tres puntos por su sufijo peruano.
+        base_host = host.removeprefix("www.")
+        suffix_depth = 2 if base_host.endswith((".com.pe", ".gob.pe", ".edu.pe", ".org.pe", ".net.pe")) else 1
+        if host.count("-") >= 2 or base_host.count(".") - suffix_depth >= 2:
             flags.append("Estructura de subdominios o guiones inusual en el dominio.")
 
         for brand, official_domains in PERU_ENTITY_KEYWORDS.items():
@@ -215,7 +218,9 @@ class VerificationService:
     async def verify_url(self, raw_url: str) -> UrlVerificationResult:
         await asyncio.to_thread(self._refresh_dynamic_catalog_sync)
         normalized = self.normalize_url(raw_url)
-        domain, heuristic_flags, detected_brands = self._analyze_structure(normalized)
+        domain, heuristic_flags, detected_brands = self._analyze_structure(
+            normalized, scheme_visible=raw_url.strip().lower().startswith(("http://", "https://"))
+        )
         webrisk_checked = False
         webrisk_threats: list[str] = []
 

@@ -8,6 +8,10 @@ interface HistoryViewProps {
   onStartAnalyze: () => void;
 }
 
+function historyLevel(item: AnalysisResult): RiskLevel {
+  return item.backendRiskLevel === 'INCONCLUSIVE' ? 'uncertain' : item.riskLevel;
+}
+
 type HistoryFilter = 'all' | RiskLevel;
 
 export function HistoryView({
@@ -22,7 +26,7 @@ export function HistoryView({
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return items.filter((item) => {
-      const matchesFilter = filter === 'all' || item.riskLevel === filter;
+      const matchesFilter = filter === 'all' || historyLevel(item) === filter;
       const matchesSearch =
         !q ||
         item.title.toLowerCase().includes(q) ||
@@ -38,6 +42,7 @@ export function HistoryView({
   const filterChips: Array<{key: HistoryFilter; label: string}> = [
     {key: 'all', label: 'Todos'},
     {key: 'high', label: 'Alto riesgo'},
+    {key: 'uncertain', label: 'No concluyente'},
     {key: 'suspicious', label: 'Sospechoso'},
     {key: 'safe', label: 'Seguro'},
   ];
@@ -49,6 +54,7 @@ export function HistoryView({
   };
 
   const getIconContainerStyle = (riskLevel: RiskLevel) => {
+    if (riskLevel === 'uncertain') return 'bg-slate-100 text-slate-800';
     if (riskLevel === 'high') {
       return 'bg-error-container/50 text-on-error-container';
     }
@@ -59,6 +65,7 @@ export function HistoryView({
   };
 
   const getRiskBadgeStyle = (riskLevel: RiskLevel) => {
+    if (riskLevel === 'uncertain') return 'bg-slate-100 text-slate-800';
     if (riskLevel === 'high') {
       return 'bg-error-container text-on-error-container';
     }
@@ -143,13 +150,13 @@ export function HistoryView({
               }}
               tabIndex={0}
               role="button"
-              aria-label={`Ver resultado: ${item.title}, ${item.riskScore}% ${item.verdictLabel}`}
+              aria-label={`Ver resultado: ${item.title}, ${item.verdictLabel}`}
               className="group bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40 shadow-sm hover:shadow-md hover:bg-surface-bright active:scale-[0.99] transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <div
                   className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${getIconContainerStyle(
-                    item.riskLevel,
+                    historyLevel(item),
                   )}`}
                 >
                   <span className="material-symbols-outlined">
@@ -166,10 +173,10 @@ export function HistoryView({
                     </span>
                     <span
                       className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-display text-[11px] leading-[14px] tracking-[0.04em] font-bold tabular-nums ${getRiskBadgeStyle(
-                        item.riskLevel,
+                        historyLevel(item),
                       )}`}
                     >
-                      {item.riskScore}% {item.verdictLabel}
+                      {item.verdictLabel}
                     </span>
                   </div>
                 </div>
